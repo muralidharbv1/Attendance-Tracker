@@ -1,6 +1,6 @@
-/* Attendance Tracker — offline shell + last-known-data service worker.
- * Bump VERSION only when the caching strategy itself changes, not for app edits:
- * the app shell is network-first and hashed assets are content-addressed. */
+/* Attendance Tracker service worker.
+ * Caches the app shell and the last known API data for offline use.
+ * Only bump VERSION when the caching strategy changes, not for app edits. */
 const VERSION = "viit-v1";
 const SHELL = VERSION + "-shell";
 const ASSETS = VERSION + "-assets";
@@ -64,7 +64,7 @@ async function networkFirstNavigation(request) {
     return new Response(
       '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
         '<body style="background:#000;color:#EDEAE1;font:16px system-ui;padding:28px;text-align:center">' +
-        "<h1 style=\"font-size:20px\">You are offline</h1><p>Open the app once while online — after that it works offline.</p>" +
+        "<h1 style=\"font-size:20px\">You are offline</h1><p>Open the app once while online, then it works offline.</p>" +
         '<button onclick="location.reload()" style="margin-top:16px;padding:10px 18px;border-radius:10px;border:1px solid #2B2A23;background:#EDEAE1;color:#0B0B0B;font-weight:700">Retry</button>',
       { status: 200, headers: { "content-type": "text/html; charset=utf-8" } }
     );

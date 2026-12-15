@@ -1,6 +1,7 @@
 {
   "name": "viit-attendance-tracker",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "VIIT attendance tracker — static site in site/ plus the portal proxy in api/ (Vercel) / worker.js (Freebuff Sites)."
+  "description": "Attendance tracker for VIIT students."
 }

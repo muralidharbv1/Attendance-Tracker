@@ -1,4 +1,4 @@
-// /health (rewritten to /api/health) — portal reachability probe.
+// /health: checks that the college portal is reachable.
 import worker from "../worker.js";
 
 export const config = { runtime: "edge" };
