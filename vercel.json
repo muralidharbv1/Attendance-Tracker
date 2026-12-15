@@ -3,6 +3,7 @@
   "framework": null,
   "outputDirectory": "site",
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/proxy" },
     { "source": "/health", "destination": "/api/health" },
     { "source": "/((?!api/|assets/|icons/|logo.png|manifest.webmanifest|sw.js).*)", "destination": "/index.html" }
   ],
