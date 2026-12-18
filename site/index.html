@@ -40,6 +40,7 @@
     body{font-family:'Outfit',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
     button,input,select,textarea,label,span,p,a,div,td,th,li{font-family:inherit}
     h1,h2,h3,h4,h5,h6,.text-xl,.text-2xl,.text-3xl,.text-4xl,.text-5xl,.text-6xl{font-family:'Montserrat','Outfit',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.015em}
+    /* layered off-white palette */
     button.bg-white{background-color:#F6F3EC;background-image:linear-gradient(180deg,#FDFCF8 0%,#E7E4DB 100%);color:#0B0B0B;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 3px rgba(0,0,0,.6)}
     div.bg-white{background-color:#F4F1E9}
     span.bg-white,p.bg-white,a.bg-white{background-color:#E7E4DB}
@@ -52,17 +53,128 @@
     .text-gray-500{color:#817F76}
     h1,h2,h3,h4,h5,h6{color:#FFFFFF}
     .border-\[\#222528\],.border-white,.border-gray-800{border-color:#2B2A23}
+    /* performance + motion */
     :root{color-scheme:dark}
     html{scroll-behavior:smooth}
     *{-webkit-tap-highlight-color:transparent}
     body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     img,svg{max-width:100%}
+    @media (prefers-reduced-motion:no-preference){
+      button,a,[role="button"],[class*="cursor-pointer"]{transition:transform .12s ease,background-color .16s ease,box-shadow .16s ease,border-color .16s ease,color .16s ease}
+      button:active:not(:disabled),[role="button"]:active,[class*="cursor-pointer"]:active{transform:scale(.98)}
+      main,.app-page{animation:pageIn .22s ease-out both}
+      main.page-enter{animation:pageIn .22s ease-out both}
+      @keyframes pageIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    }
+    /* warm panel fills (arbitrary utilities not in the shipped CSS) */
+    .bg-\[\#191813\]{background-color:#191813}
+    .bg-\[\#1C1B16\]{background-color:#1C1B16}
+    /* interaction & depth */
+    body{background-color:#000;background-image:radial-gradient(900px 420px at 50% -120px,#15130e 0%,rgba(0,0,0,0) 70%);background-repeat:no-repeat}
+    html{scroll-padding-top:84px}
+    ::selection{background:#EDEAE1;color:#0B0B0B}
+    :focus-visible{outline:2px solid #EDEAE1;outline-offset:2px}
+    ::-webkit-scrollbar{width:10px;height:10px}
+    ::-webkit-scrollbar-track{background:#0b0b09}
+    ::-webkit-scrollbar-thumb{background:#2B2A23;border-radius:10px;border:2px solid #0b0b09}
+    ::-webkit-scrollbar-thumb:hover{background:#3a3931}
+    .ring-anim{transition:stroke-dashoffset .85s cubic-bezier(.22,.61,.36,1),stroke .3s ease}
+    @media (hover:hover) and (pointer:fine){
+      button:not(:disabled):hover,div[class*="cursor-pointer"]:hover{box-shadow:0 6px 18px rgba(0,0,0,.55)}
+    }
+    @media (prefers-reduced-motion:no-preference){
+      div.relative.overflow-hidden{animation:rowIn .26s ease-out backwards}
+      div.relative.overflow-hidden:nth-child(2){animation-delay:.02s}
+      div.relative.overflow-hidden:nth-child(3){animation-delay:.04s}
+      div.relative.overflow-hidden:nth-child(4){animation-delay:.06s}
+      div.relative.overflow-hidden:nth-child(5){animation-delay:.08s}
+      div.relative.overflow-hidden:nth-child(6){animation-delay:.1s}
+      div.relative.overflow-hidden:nth-child(7){animation-delay:.12s}
+      div.relative.overflow-hidden:nth-child(8){animation-delay:.14s}
+      div.relative.overflow-hidden:nth-child(9){animation-delay:.16s}
+      div.relative.overflow-hidden:nth-child(n+10){animation-delay:.18s}
+      @keyframes rowIn{from{opacity:0}to{opacity:1}}
+    }
+    /* fields: white border on focus, no blue UA ring */
+    input:focus,input:focus-visible,textarea:focus,textarea:focus-visible,select:focus,select:focus-visible{
+      outline:none!important;box-shadow:none!important;border-color:#EDEAE1!important;caret-color:#EDEAE1
+    }
+    input,textarea,select{caret-color:#EDEAE1}
+    /* dark theme for the leave / holiday date pickers */
+    .viit-cal.react-calendar{width:100%!important;max-width:332px;background:#0C0C0A!important;border:1px solid #2B2A23!important;border-radius:16px!important;padding:12px 10px 10px!important;color:#EDEAE1!important;font-family:'Outfit',ui-sans-serif,system-ui,sans-serif!important;line-height:1.2!important;box-shadow:0 10px 26px rgba(0,0,0,.55)!important}
+    .viit-cal .react-calendar__navigation{display:flex;align-items:center;height:auto!important;margin-bottom:10px!important}
+    .viit-cal .react-calendar__navigation button{min-width:34px!important;height:34px!important;background:transparent!important;color:#EDEAE1!important;font-weight:800!important;font-size:15px!important;border-radius:10px!important}
+    .viit-cal .react-calendar__navigation button:enabled:hover,.viit-cal .react-calendar__navigation button:enabled:focus{background:#1C1B16!important}
+    .viit-cal .react-calendar__navigation button:disabled{opacity:.3!important}
+    .viit-cal .react-calendar__navigation__label__labelText{font-weight:800!important;letter-spacing:.2px}
+    .viit-cal .react-calendar__month-view__weekdays{margin:0 0 6px!important;text-align:center!important}
+    .viit-cal .react-calendar__month-view__weekdays__weekday{padding:4px 0!important;font-size:11px!important;font-weight:800!important;letter-spacing:.5px!important;color:#8C8A80!important}
+    .viit-cal .react-calendar__month-view__weekdays__weekday abbr{text-decoration:none!important;cursor:default}
+    .viit-cal .react-calendar__month-view__weekdays__weekday:first-child abbr{color:#F87171!important}
+    .viit-cal .react-calendar__tile{height:40px!important;max-width:none!important;padding:0!important;border-radius:11px!important;font-size:13.5px!important;font-weight:600!important;margin-top:2px!important}
+    .viit-cal .react-calendar__tile:not(.bg-white):not(.bg-red-500){background:transparent!important;color:#EDEAE1!important}
+    .viit-cal .react-calendar__tile:not(.bg-white):not(.bg-red-500):enabled:hover,.viit-cal .react-calendar__tile:not(.bg-white):not(.bg-red-500):enabled:focus{background:#22201A!important}
+    .viit-cal .react-calendar__tile--now{background:#2B2A23!important;color:#FFFFFF!important;font-weight:800!important}
+    .viit-cal .react-calendar__tile--active,.viit-cal .react-calendar__tile--active:enabled:hover{background:#E11D48!important;color:#FFFFFF!important}
+    .viit-cal .react-calendar__tile.bg-red-500{background-color:#E11D48!important;color:#FFFFFF!important;font-weight:800!important}
+    .viit-cal .react-calendar__tile.bg-white{background-color:#EDEAE1!important;color:#0B0B0B!important;font-weight:800!important}
+    .viit-cal .react-calendar__month-view__days__day--neighboringMonth:not(.bg-white):not(.bg-red-500){color:#4A4842!important}
+    .viit-cal .react-calendar__tile:disabled{background:transparent!important;color:#3A3833!important;opacity:1!important}
+    /* offline indicator (only visible when the browser has no connection) */
+    #viit-offline{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1C1B16;border:1px solid #2B2A23;color:#EDEAE1;font-family:'Outfit',ui-sans-serif,system-ui,sans-serif;font-size:12.5px;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.6);pointer-events:none}
+    #viit-offline.on{display:flex}
+    #viit-offline i{width:8px;height:8px;border-radius:999px;background:#F87171;display:inline-block}
   </style>
 </head>
 
 <body>
   <div id="root"></div>
-  <script type="module" crossorigin src="/assets/index-G0DZEUSS-v36.js"></script>
+  <div id="viit-offline" role="status" aria-live="polite"><i></i><span>Offline &middot; showing last saved data</span></div>
+  <script>
+    // replay the page-in transition on client-side route changes (tab switches)
+    (function () {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var pulse = function () {
+        var m = document.querySelector('main');
+        if (!m) return;
+        m.classList.remove('page-enter');
+        void m.offsetWidth;
+        m.classList.add('page-enter');
+      };
+      ['pushState', 'replaceState'].forEach(function (k) {
+        var orig = history[k];
+        history[k] = function () { var r = orig.apply(this, arguments); pulse(); return r; };
+      });
+      window.addEventListener('popstate', pulse);
+    })();
+
+    // offline badge + installable app (service worker)
+    (function () {
+      var pill = document.getElementById('viit-offline');
+      function sync() { if (pill) pill.classList.toggle('on', navigator.onLine === false); }
+      window.addEventListener('online', sync);
+      window.addEventListener('offline', sync);
+      sync();
+
+      if (!('serviceWorker' in navigator)) return;
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController || reloading) return;
+        reloading = true;
+        window.location.reload();
+      });
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (reg) {
+          reg.update().catch(function () {});
+          setInterval(function () { reg.update().catch(function () {}); }, 6 * 60 * 60 * 1000);
+        }).catch(function () {});
+      });
+    })();
+  </script>
 </body>
 
 </html>
